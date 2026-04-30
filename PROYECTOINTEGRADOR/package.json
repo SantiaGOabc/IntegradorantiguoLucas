@@ -1,0 +1,31 @@
+{
+  "name": "proyectointegrador",
+  "version": "1.0.0",
+  "description": "Sistema de gestion para la iglesia",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && nodemon index.js",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "start": "cd server && node index.js",
+    "install-deps": "npm install && cd client && npm install",
+    "test": "react-scripts test",
+    "test:server": "jest --config jest.config.js --forceExit",
+    "test:report": "jest --config jest.config.js --reporters=jest-html-reporters"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.14.4"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "jest": "^30.3.0",
+    "jest-html-reporters": "^3.1.7",
+    "nodemon": "^2.0.22"
+  }
+}

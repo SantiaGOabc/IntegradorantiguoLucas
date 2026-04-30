@@ -1,0 +1,247 @@
+/* ========================================
+   MODAL DE ANUNCIOS
+   ======================================== */
+   .anuncio-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: anuncioFadeIn 0.2s ease;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+@keyframes anuncioFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.anuncio-modal-content {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.4);
+    animation: anuncioSlideUp 0.3s ease;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+@keyframes anuncioSlideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.anuncio-modal-content h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.anuncio-modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.anuncio-form-input,
+.anuncio-form-select,
+.anuncio-form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+}
+
+.anuncio-form-input:focus,
+.anuncio-form-select:focus,
+.anuncio-form-textarea:focus {
+    outline: none;
+    border-color: #48bb78;
+    box-shadow: 0 0 0 3px rgba(72,187,120,0.2);
+}
+
+.anuncio-form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+}
+
+.anuncio-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.anuncio-btn-save,
+.anuncio-btn-cancel {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.anuncio-btn-save {
+    background: #48bb78;
+    color: white;
+    box-shadow: 0 2px 8px rgba(72,187,120,0.3);
+}
+
+.anuncio-btn-save:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(72,187,120,0.4);
+}
+
+.anuncio-btn-cancel {
+    background: #718096;
+    color: white;
+    box-shadow: 0 2px 8px rgba(113,128,150,0.3);
+}
+
+.anuncio-btn-cancel:hover {
+    background: #4a5568;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(113,128,150,0.4);
+}
+
+/* ========================================
+   GRID Y TARJETAS DE ANUNCIOS
+   ======================================== */
+.anuncios-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.anuncios-container h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #3182ce;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #2b6cb0;
+    transform: translateY(-2px);
+}
+
+.anuncios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.anuncio-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.anuncio-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.anuncio-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.anuncio-actions button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.anuncio-actions button:first-child {
+    background: #bee3f8;
+    color: #2b6cb0;
+}
+
+.anuncio-actions button:first-child:hover {
+    background: #90cdf4;
+    transform: translateY(-1px);
+}
+
+.anuncio-actions button:last-child {
+    background: #fed7d7;
+    color: #c53030;
+}
+
+.anuncio-actions button:last-child:hover {
+    background: #feb2b2;
+    transform: translateY(-1px);
+}
+
+/* Loading y error */
+.loading {
+    text-align: center;
+    padding: 40px;
+    font-size: 1.1rem;
+    color: #718096;
+}
+
+.error {
+    text-align: center;
+    padding: 20px;
+    background: #fed7d7;
+    color: #c53030;
+    border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid #fc8181;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .anuncios-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .anuncio-modal-content {
+        width: 100%;
+        padding: 25px;
+        max-height: 95vh;
+    }
+
+    .anuncio-modal-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+    }
+
+    .anuncio-btn-save,
+    .anuncio-btn-cancel,
+    .btn-primary {
+        width: 100%;
+    }
+}

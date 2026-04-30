@@ -1,0 +1,236 @@
+/* Noticias.css */
+
+/* Contenedor principal */
+.noticias-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .noticias-container h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  
+  .btn-primary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background-color: #3182ce;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+  }
+  
+  .btn-primary:hover {
+    background-color: #2b6cb0;
+    transform: translateY(-2px);
+  }
+  
+  /* Grid de noticias */
+  .noticias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  /* Tarjeta de noticia */
+  .noticia-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .noticia-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  }
+  
+  .noticia-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #2c3e50;
+  }
+  
+  .noticia-card p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+  }
+  
+  .noticia-card .fecha {
+    font-size: 0.8rem;
+    color: #718096;
+  }
+  
+  /* Imagen */
+  .noticia-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  
+  /* Botones de la noticia */
+  .noticia-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  
+  .btn-leer, .btn-eliminar {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    font-size: 0.85rem;
+  }
+  
+  .btn-leer {
+    background: #48bb78;
+    color: white;
+  }
+  
+  .btn-leer:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+  }
+  
+  .btn-eliminar {
+    background: #e74c3c;
+    color: white;
+  }
+  
+  .btn-eliminar:hover {
+    background: #c53030;
+    transform: translateY(-2px);
+  }
+  
+  /* Modal */
+  .noticia-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.2s ease;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  @keyframes fadeIn {
+    from {opacity:0;}
+    to {opacity:1;}
+  }
+  
+  .noticia-modal-content {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  @keyframes slideUp {
+    from {transform: translateY(30px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
+  
+  .noticia-modal-content h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.5rem;
+    color: #2c3e50;
+  }
+  
+  /* Formulario del modal */
+  .noticia-modal-content input,
+  .noticia-modal-content textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  
+  .noticia-modal-content input:focus,
+  .noticia-modal-content textarea:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 3px rgba(49,130,206,0.2);
+  }
+  
+  .noticia-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+  }
+  
+  .noticia-modal-actions button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  
+  .noticia-modal-actions button:first-child {
+    background: #718096;
+    color: white;
+  }
+  
+  .noticia-modal-actions button:first-child:hover {
+    background: #4a5568;
+    transform: translateY(-2px);
+  }
+  
+  .noticia-modal-actions button:last-child {
+    background: #48bb78;
+    color: white;
+  }
+  
+  .noticia-modal-actions button:last-child:hover {
+    background: #38a169;
+    transform: translateY(-2px);
+  }
+  
+  /* Responsive */
+  @media (max-width:768px) {
+    .noticias-grid {
+      grid-template-columns: 1fr;
+    }
+    .noticia-modal-content {
+      max-width: 95%;
+    }
+    .noticia-modal-actions {
+      flex-direction: column-reverse;
+    }
+    .btn-primary {
+      width: 100%;
+    }
+  }
+  
